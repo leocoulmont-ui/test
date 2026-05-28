@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<!-- saved from url=(0057)file:///C:/Users/lcoulmont/Downloads/suivi-virements.html -->
+<html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suivi des virements</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="./Suivi des virements_files/css2" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --surface2: #f0ede8;
+    --border: #e2ddd6;
+    --text: #1a1916;
+    --text2: #6b6760;
+    --text3: #9c9890;
+    --green: #1a8c5e;
+    --green-bg: #e8f6ef;
+    --green-border: #b6e2ce;
+    --amber: #a0620d;
+    --amber-bg: #fef4e3;
+    --blue: #1d5fa8;
+    --blue-bg: #e8f0fb;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+  }
+
+  .app { max-width: 480px; margin: 0 auto; }
+
+  h1 {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Settings */
+  .field { margin-bottom: 10px; }
+  .field label { font-size: 12px; color: var(--text2); display: block; margin-bottom: 4px; }
+  .field input {
+    width: 100%;
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0 12px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--surface);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .field input:focus { border-color: #999; }
+
+  /* Hero */
+  .hero-name { font-size: 22px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .hero-sub { font-size: 13px; color: var(--text2); margin-bottom: 18px; }
+
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+  .metric {
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .metric-val { font-size: 24px; font-weight: 600; color: var(--text); line-height: 1; }
+  .metric-lbl { font-size: 11px; color: var(--text2); margin-top: 3px; }
+
+  .bar-track {
+    background: var(--surface2);
+    border-radius: 999px;
+    height: 20px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1), background 0.4s;
+    min-width: 0;
+  }
+  .bar-fill span {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .bar-sub { font-size: 12px; color: var(--text2); text-align: right; }
+
+  .copy-btn {
+    width: 100%;
+    margin-top: 16px;
+    height: 40px;
+    background: var(--text);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  .copy-btn:hover { opacity: 0.85; }
+  .copy-btn:active { transform: scale(0.98); }
+  .copy-msg { font-size: 12px; color: var(--green); text-align: center; margin-top: 6px; min-height: 16px; }
+
+  /* Members */
+  .add-row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .add-row input {
+    flex: 1;
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0 12px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--surface);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .add-row input:focus { border-color: #999; }
+  .add-row button {
+    height: 38px;
+    padding: 0 16px;
+    background: var(--text);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.15s;
+  }
+  .add-row button:hover { opacity: 0.8; }
+
+  .member-list { display: flex; flex-direction: column; gap: 6px; }
+  .member-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    user-select: none;
+  }
+  .member-row:hover { background: var(--surface2); }
+  .member-row.paid {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+  }
+
+  .avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600;
+    flex-shrink: 0;
+  }
+  .member-name { flex: 1; font-size: 14px; color: var(--text); }
+  .member-row.paid .member-name { color: var(--green); }
+
+  .pill {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .pill-paid { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .pill-wait { background: var(--surface2); color: var(--text2); border: 1px solid var(--border); }
+
+  .del {
+    width: 28px; height: 28px;
+    border: none; background: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--text3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    transition: background 0.15s, color 0.15s;
+    flex-shrink: 0;
+  }
+  .del:hover { background: #fee2e2; color: #dc2626; }
+
+  .check { font-size: 16px; color: var(--green); flex-shrink: 0; }
+
+  .empty { text-align: center; padding: 20px; color: var(--text3); font-size: 13px; }
+
+  .footer { text-align: center; font-size: 11px; color: var(--text3); margin-top: 24px; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <h1>💸 Suivi des virements</h1>
+
+  <!-- Settings -->
+  <div class="card">
+    <div class="card-title">⚙ Paramètres</div>
+    <div class="field">
+      <label>Nom du groupe</label>
+      <input type="text" id="groupName" value="Vacances été 2025" oninput="refreshUI()">
+    </div>
+    <div class="field">
+      <label>Montant par personne (€)</label>
+      <input type="text" id="groupAmount" value="50" oninput="refreshUI()">
+    </div>
+  </div>
+
+  <!-- Hero progress -->
+  <div class="card">
+    <div class="hero-name" id="displayName">Vacances été 2025</div>
+    <div class="hero-sub" id="displaySub">50 € / personne</div>
+
+    <div class="metrics">
+      <div class="metric"><div class="metric-val" id="mDone">0</div><div class="metric-lbl">ont viré ✅</div></div>
+      <div class="metric"><div class="metric-val" id="mLeft">5</div><div class="metric-lbl">en attente ⏳</div></div>
+      <div class="metric"><div class="metric-val" id="mTotal">5</div><div class="metric-lbl">au total 👥</div></div>
+    </div>
+
+    <div class="bar-track">
+      <div class="bar-fill" id="barFill" style="width: 0%; background: rgb(156, 163, 175);">
+        <span id="barPct">0%</span>
+      </div>
+    </div>
+    <div class="bar-sub" id="barSub">0 / 5 personnes ont viré</div>
+
+    <button class="copy-btn" onclick="copyMsg()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copier le message Messenger
+    </button>
+    <div class="copy-msg" id="copyMsg"></div>
+  </div>
+
+  <!-- Members -->
+  <div class="card">
+    <div class="card-title">👥 Membres <span id="memberCount" style="font-weight:400;text-transform:none;letter-spacing:0;font-size:12px;color:var(--text3)">5 membres</span></div>
+    <div class="add-row">
+      <input type="text" id="newName" placeholder="Ajouter un prénom…" onkeydown="if(event.key===&#39;Enter&#39;)addMember()">
+      <button onclick="addMember()">+ Ajouter</button>
+    </div>
+    <div class="member-list" id="memberList"><div class="member-row">
+        <div class="avatar" style="background:#dbeafe;color:#1e40af">A</div>
+        <span class="member-name">Alice</span>
+        <span class="pill pill-wait">En attente</span>
+        
+        <button class="del" onclick="del(1,event)" title="Supprimer">✕</button>
+      </div><div class="member-row">
+        <div class="avatar" style="background:#dcfce7;color:#166534">B</div>
+        <span class="member-name">Bob</span>
+        <span class="pill pill-wait">En attente</span>
+        
+        <button class="del" onclick="del(2,event)" title="Supprimer">✕</button>
+      </div><div class="member-row">
+        <div class="avatar" style="background:#fef3c7;color:#92400e">C</div>
+        <span class="member-name">Charlie</span>
+        <span class="pill pill-wait">En attente</span>
+        
+        <button class="del" onclick="del(3,event)" title="Supprimer">✕</button>
+      </div><div class="member-row">
+        <div class="avatar" style="background:#fce7f3;color:#9d174d">D</div>
+        <span class="member-name">Diana</span>
+        <span class="pill pill-wait">En attente</span>
+        
+        <button class="del" onclick="del(4,event)" title="Supprimer">✕</button>
+      </div><div class="member-row">
+        <div class="avatar" style="background:#ede9fe;color:#5b21b6">E</div>
+        <span class="member-name">Ethan</span>
+        <span class="pill pill-wait">En attente</span>
+        
+        <button class="del" onclick="del(5,event)" title="Supprimer">✕</button>
+      </div></div>
+    <div class="empty" id="emptyMsg" style="display:none">Aucun membre — ajoutez des prénoms ci-dessus.</div>
+  </div>
+
+  <div class="footer">Cliquez sur un membre pour marquer le virement comme effectué.</div>
+</div>
+
+<script>
+const PALETTES = [
+  ['#dbeafe','#1e40af'],['#dcfce7','#166534'],['#fef3c7','#92400e'],
+  ['#fce7f3','#9d174d'],['#ede9fe','#5b21b6'],['#ffedd5','#9a3412'],
+];
+
+let members = [];
+let nextId = 1;
+
+['Alice','Bob','Charlie','Diana','Ethan'].forEach(n =>
+  members.push({ id: nextId++, name: n, paid: false })
+);
+
+function initials(name) {
+  return name.trim().split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+}
+
+function addMember() {
+  const inp = document.getElementById('newName');
+  const name = inp.value.trim();
+  if (!name) return;
+  members.push({ id: nextId++, name, paid: false });
+  inp.value = '';
+  inp.focus();
+  refreshUI();
+}
+
+function toggle(id) {
+  const m = members.find(x => x.id === id);
+  if (m) { m.paid = !m.paid; refreshUI(); }
+}
+
+function del(id, e) {
+  e.stopPropagation();
+  members = members.filter(x => x.id !== id);
+  refreshUI();
+}
+
+function refreshUI() {
+  const name = document.getElementById('groupName').value || 'Mon groupe';
+  const amount = document.getElementById('groupAmount').value || '?';
+  document.getElementById('displayName').textContent = name;
+  document.getElementById('displaySub').textContent = amount + ' € / personne';
+
+  const total = members.length;
+  const done = members.filter(m => m.paid).length;
+  const left = total - done;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+  document.getElementById('mDone').textContent = done;
+  document.getElementById('mLeft').textContent = left;
+  document.getElementById('mTotal').textContent = total;
+  document.getElementById('memberCount').textContent = total + ' membre' + (total > 1 ? 's' : '');
+
+  const fill = document.getElementById('barFill');
+  const color = pct === 100 ? '#1a8c5e' : pct >= 60 ? '#1d5fa8' : pct >= 30 ? '#d97706' : '#9ca3af';
+  fill.style.width = (pct > 0 ? Math.max(pct, 8) : 0) + '%';
+  fill.style.background = color;
+  document.getElementById('barPct').textContent = pct + '%';
+  document.getElementById('barSub').textContent = done + ' / ' + total + ' personnes ont viré';
+
+  const list = document.getElementById('memberList');
+  list.innerHTML = '';
+  if (members.length === 0) {
+    document.getElementById('emptyMsg').style.display = 'block';
+  } else {
+    document.getElementById('emptyMsg').style.display = 'none';
+    members.forEach((m, i) => {
+      const [bg, fg] = PALETTES[i % PALETTES.length];
+      const row = document.createElement('div');
+      row.className = 'member-row' + (m.paid ? ' paid' : '');
+      row.onclick = () => toggle(m.id);
+      row.innerHTML = `
+        <div class="avatar" style="background:${bg};color:${fg}">${initials(m.name)}</div>
+        <span class="member-name">${m.name}</span>
+        <span class="pill ${m.paid ? 'pill-paid' : 'pill-wait'}">${m.paid ? 'Viré' : 'En attente'}</span>
+        ${m.paid ? '<span class="check">✓</span>' : ''}
+        <button class="del" onclick="del(${m.id},event)" title="Supprimer">✕</button>
+      `;
+      list.appendChild(row);
+    });
+  }
+}
+
+function copyMsg() {
+  const name = document.getElementById('groupName').value || 'Mon groupe';
+  const amount = document.getElementById('groupAmount').value || '?';
+  const total = members.length;
+  const done = members.filter(m => m.paid).length;
+  const left = total - done;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  const filled = Math.round(pct / 10);
+  const bar = '█'.repeat(filled) + '░'.repeat(10 - filled);
+
+  const paidNames = members.filter(m => m.paid).map(m => m.name);
+  const waitNames = members.filter(m => !m.paid).map(m => m.name);
+
+  let msg = `💸 ${name} — Suivi des virements\n`;
+  msg += `${bar} ${pct}%\n\n`;
+  msg += `✅ ${done}/${total} personnes ont viré (${amount}€ chacun)\n`;
+  if (paidNames.length) msg += `👍 ${paidNames.join(', ')}\n`;
+  if (waitNames.length) msg += `\n⏳ En attente : ${waitNames.join(', ')}\n`;
+  msg += pct === 100
+    ? '\n🎉 Tout le monde a payé, merci !'
+    : `\nMerci de virer ${amount}€ dès que possible 🙏`;
+
+  navigator.clipboard.writeText(msg).then(() => {
+    const el = document.getElementById('copyMsg');
+    el.textContent = '✅ Copié ! Collez dans Messenger.';
+    setTimeout(() => el.textContent = '', 3000);
+  });
+}
+
+refreshUI();
+</script>
+
+
+</body></html>
